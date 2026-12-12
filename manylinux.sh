@@ -43,7 +43,7 @@ if command -v yum &> /dev/null; then
     # Install X11 and related libraries
     yum install -y libX11-devel libXext-devel libXrandr-devel libXcursor-devel \
         libXfixes-devel libXi-devel libXinerama-devel libXxf86vm-devel \
-        libXScrnSaver-devel
+        libXScrnSaver-devel libXtst-devel
 
     # Install OpenGL renderers (OpenGL, OpenGL ES v2)
     yum install -y mesa-libGL-devel mesa-libGLES-devel mesa-libEGL-devel \
@@ -51,7 +51,7 @@ if command -v yum &> /dev/null; then
 
     # Install input libraries
     yum install -y libudev-devel ibus-devel systemd-devel libxkbcommon-devel \
-        libusb-devel
+        libusb1-devel
 
     # Install additional libraries for manylinux_2_28
     if [[ "$AUDITWHEEL_POLICY" == "manylinux_2_28" ]]; then
