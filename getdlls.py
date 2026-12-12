@@ -14,10 +14,11 @@ except ImportError:
     from urllib2 import urlopen # Python 2
 
 
-libraries = ['SDL2', 'SDL2_mixer', 'SDL2_ttf', 'SDL2_image', 'SDL2_gfx']
+libraries = ['SDL3', 'SDL2', 'SDL2_mixer', 'SDL2_ttf', 'SDL2_image', 'SDL2_gfx']
 
 libversions = {
-    'SDL2': '2.32.10',
+    'SDL3': '3.4.22',
+    'SDL2': '2.32.76',
     'SDL2_mixer': '2.8.2',
     'SDL2_ttf': '2.24.0',
     'SDL2_image': '2.8.12',
@@ -27,7 +28,8 @@ libversions = {
 url_fmt = 'https://github.com/libsdl-org/SDL{LIB}/releases/download/release-{0}/SDL2{LIB}-{0}{1}'
 url_fmt_pre = url_fmt.replace('release-', 'prerelease-')
 sdl2_urls = {
-    'SDL2': url_fmt.replace('{LIB}', ''),
+    'SDL3': 'https://github.com/libsdl-org/SDL/releases/download/release-{0}/SDL3-{0}{1}',
+    'SDL2': 'https://github.com/libsdl-org/sdl2-compat/releases/download/release-{0}/sdl2-compat-{0}{1}',
     'SDL2_mixer': url_fmt.replace('{LIB}', '_mixer'),
     'SDL2_ttf': url_fmt.replace('{LIB}', '_ttf'),
     'SDL2_image': url_fmt.replace('{LIB}', '_image'),
@@ -35,10 +37,11 @@ sdl2_urls = {
 }
 
 cmake_opts = {
-    #'SDL2': {
-    #    'SDL_SSE2': 'ON',
-    #    'SDL_ARMNEON': 'ON',
-    #},
+    'SDL3': {
+        'SDL_SSE4_2': 'OFF',
+        'SDL_AVX': 'OFF',
+    },
+    'SDL2': {},
     'SDL2_mixer': {
         'SDL2MIXER_VENDORED': 'ON',
         'SDL2MIXER_GME': 'ON',
@@ -67,6 +70,10 @@ def getDLLs(platform_name, dlldir):
     if 'macosx' in platform_name:
         
         for lib in libraries:
+
+            # Skip SDL3 since it's bundled with sdl2-compat binaries
+            if lib == "SDL3":
+                continue
             
             mountpoint = '/tmp/' + lib
             dllname = lib + '.framework'
@@ -95,6 +102,10 @@ def getDLLs(platform_name, dlldir):
         suffix = '-win32-x64.zip' if platform_name == 'win-amd64' else '-win32-x86.zip'
         
         for lib in libraries:
+
+            # Skip SDL3 since it's bundled with sdl2-compat binaries
+            if lib == "SDL3":
+                continue
             
             # Download zip archive containing library
             libversion = libversions[lib]
