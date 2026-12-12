@@ -8,6 +8,7 @@ on:
   create:
     branches: [master]
     tags: ['**']
+  workflow_dispatch:
 
 
 jobs:
