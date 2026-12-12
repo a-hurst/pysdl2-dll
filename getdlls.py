@@ -299,6 +299,7 @@ def fetch_source(libfolder, liburl, outdir):
 def download(url, outpath):
     """Downloads a file from a URL to a given path.
     """
+    data = None
     attempts = 0
     while attempts < 3:
         try:
@@ -307,6 +308,10 @@ def download(url, outpath):
         except OSError:
             time.sleep(0.2)
             attempts += 1
+
+    if not data:
+        e = "Unable to download file at url '{}'"
+        raise RuntimeError(e.format(url))
 
     with open(outpath, 'wb') as out:
         out.write(data.read())
