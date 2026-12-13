@@ -43,7 +43,7 @@ if command -v yum &> /dev/null; then
     # Install X11 and related libraries
     yum install -y libX11-devel libXext-devel libXrandr-devel libXcursor-devel \
         libXfixes-devel libXi-devel libXinerama-devel libXxf86vm-devel \
-        libXScrnSaver-devel libXtst-devel
+        libXScrnSaver-devel libXtst-devel fribidi-devel libthai-devel
 
     # Install OpenGL renderers (OpenGL, OpenGL ES v2)
     yum install -y mesa-libGL-devel mesa-libGLES-devel mesa-libEGL-devel \
