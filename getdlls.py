@@ -292,6 +292,8 @@ def fetch_source(libfolder, liburl, outdir):
     # Extract source from archive
     with tarfile.open(outpath, 'r:gz') as z:
         z.extractall(path=outdir)
+        # Get name of extracted folder from archive itself
+        libfolder = z.getnames()[0].split("/")[0]
 
     return os.path.join(outdir, libfolder)
 
